@@ -30,6 +30,9 @@ class NaprService(
         withContext(ioDispatcher) {
             centerToBuildings.map { (coordinate, primitive) ->
                 async {
+//                    val fromCache: RawNaprDto? = cache.get(coordinate)
+//                    if (fromCache != null) return@async Triple(coordinate, primitive, fromCache)
+
                     val response = retryWhen(
                         policy = retryPolicy,
                         shouldRetryException = { ex -> isTransientNetworkError(ex) },
