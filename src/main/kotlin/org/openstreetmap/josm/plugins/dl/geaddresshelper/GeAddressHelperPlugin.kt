@@ -28,90 +28,87 @@ import org.openstreetmap.josm.tools.ImageProvider
 import javax.swing.JMenu
 
 class GeAddressHelperPlugin(info: PluginInformation) : Plugin(info) {
-  init {
-    menuInit(MainApplication.getMenu().dataMenu)
-    versionInfo = info.version
-    cache.initListener()
-  }
+    init {
+        menuInit(MainApplication.getMenu().dataMenu)
+        versionInfo = info.version
+        cache.initListener()
+    }
 
-  companion object {
-    val ACTION_NAME = I18n.tr("Georgian address helper")!!
-    val ICON_NAME = "flag_georgia.svg"
+    companion object {
+        val ACTION_NAME = I18n.tr("Georgian address helper")!!
+        val ICON_NAME = "flag_georgia.svg"
 
-    lateinit var versionInfo: String
+        lateinit var versionInfo: String
 
-    val cache: N_ValidationCache = N_ValidationCache()
+        val cache: N_ValidationCache = N_ValidationCache()
 
-    val uploadFilter: UploadFilter = UploadFilter()
-    val pluginCacheCleaner: PluginCacheCleaner = PluginCacheCleaner()
+        val uploadFilter: UploadFilter = UploadFilter()
+        val pluginCacheCleaner: PluginCacheCleaner = PluginCacheCleaner()
 
-    var totalRequestsPerSession = 0L
-    var totalSuccessRequestsPerSession = 0L
+        val selectAction: SelectAction = SelectAction()
+        val clickAction: ClickAction = ClickAction()
+        val dictionaryAction: DictionaryAction = DictionaryAction()
+        val deleteTmpAction: DeleteTmpAction = DeleteTmpAction()
 
-    val selectAction: SelectAction = SelectAction()
-    val clickAction: ClickAction = ClickAction()
-    val dictionaryAction: DictionaryAction = DictionaryAction()
-    val deleteTmpAction: DeleteTmpAction = DeleteTmpAction()
+        fun runValidation(selection: Collection<OsmPrimitive?>) {
+            val map = MainApplication.getMap()
+            if (map == null || !map.isVisible) return
 
-    fun runEgrnValidation(selection: Collection<OsmPrimitive?>) {
-      val map = MainApplication.getMap()
-      if (map == null || !map.isVisible) return
+            OsmValidator.initializeTests()
 
-      OsmValidator.initializeTests()
-
-      // лучше бы фильтровать более надежным методом, но я его не придумал, код теста Test не
-      // возвращает.
-      // возможно надо унаследовать его
-      val egrnTests =
-        OsmValidator.getEnabledTests(false).filter { test ->
-          test.name.contains("NAPR") || test.name.contains("NAPR")
+            // лучше бы фильтровать более надежным методом, но я его не придумал, код теста Test не
+            // возвращает.
+            // возможно надо унаследовать его
+            val egrnTests =
+                OsmValidator.getEnabledTests(false).filter { test ->
+                    test.name.contains("NAPR") || test.name.contains("NAPR")
+                }
+            if (egrnTests.isEmpty()) return
+            //      Logging.info("runEgrnValidation: $egrnTests $selection")
+            MainApplication.worker.submit(ValidationTask(egrnTests, selection, null))
         }
-      if (egrnTests.isEmpty()) return
-      //      Logging.info("runEgrnValidation: $egrnTests $selection")
-      MainApplication.worker.submit(ValidationTask(egrnTests, selection, null))
+
+        fun createDebugObject(coords: ArrayList<ArrayList<Double>>, requestCoord: EastNorth) {
+            val map = MainApplication.getMap()
+            val ds = map.mapView.layerManager.editDataSet
+            val cmds = GeometryHelper.createPolygon(ds, coords, false).first
+            cmds.add(AddCommand(ds, Node(requestCoord)))
+            UndoRedoHandler.getInstance().add(SequenceCommand("Add debug geometry", cmds))
+        }
     }
 
-    fun createDebugObject(coords: ArrayList<ArrayList<Double>>, requestCoord: EastNorth) {
-      val map = MainApplication.getMap()
-      val ds = map.mapView.layerManager.editDataSet
-      val cmds = GeometryHelper.createPolygon(ds, coords, false).first
-      cmds.add(AddCommand(ds, Node(requestCoord)))
-      UndoRedoHandler.getInstance().add(SequenceCommand("Add debug geometry", cmds))
-    }
-  }
+    override fun mapFrameInitialized(oldFrame: MapFrame?, newFrame: MapFrame?) {
+        // this callback fired also everytime last layer is removed, cannot run layer listeners init
+        // here
+        OsmValidator.addTest(NaprFuzzyStreetMatchingTest::class.java)
 
-  override fun mapFrameInitialized(oldFrame: MapFrame?, newFrame: MapFrame?) {
-    // this callback fired also everytime last layer is removed, cannot run layer listeners init
-    // here
-    OsmValidator.addTest(NaprFuzzyStreetMatchingTest::class.java)
+        UploadAction.registerUploadHook(pluginCacheCleaner, true)
+        UploadAction.registerUploadHook(uploadFilter, true)
 
-    UploadAction.registerUploadHook(pluginCacheCleaner, true)
-    UploadAction.registerUploadHook(uploadFilter, true)
-
-    if (newFrame != null) {
-      val numGenerator = NumGeneratorToggleDialog()
-      newFrame.addToggleDialog(numGenerator)
-    }
-  }
-
-  private fun menuInit(menu: JMenu) {
-    menu.isVisible = true
-
-    if (menu.itemCount > 0) {
-      menu.addSeparator()
+        if (newFrame != null) {
+            val numGenerator = NumGeneratorToggleDialog()
+            newFrame.addToggleDialog(numGenerator)
+        }
     }
 
-    val subMenu = JMenu(ACTION_NAME)
-    subMenu.icon =
-      ImageProvider(ICON_NAME)
-        .resource
-        .getPaddedIcon(ImageProvider.ImageSizes.SMALLICON.imageDimension)
+    private fun menuInit(menu: JMenu) {
+        menu.isVisible = true
 
-    subMenu.add(selectAction)
-    subMenu.add(clickAction)
-    subMenu.add(dictionaryAction)
-    subMenu.add(deleteTmpAction)
+        if (menu.itemCount > 0) {
+            menu.addSeparator()
+        }
 
-    menu.add(subMenu)
-  }
+        val subMenu = JMenu(ACTION_NAME)
+        subMenu.icon =
+            ImageProvider(ICON_NAME)
+                .resource
+                .getPaddedIcon(ImageProvider.ImageSizes.SMALLICON.imageDimension)
+
+        subMenu.add(selectAction)
+        subMenu.add(clickAction)
+        subMenu.add(dictionaryAction)
+        subMenu.add(deleteTmpAction)
+
+        menu.add(subMenu)
+    }
 }

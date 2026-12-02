@@ -11,6 +11,7 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import org.openstreetmap.josm.data.coor.EastNorth
 import org.openstreetmap.josm.data.osm.OsmPrimitive
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.cache.Cache
 import org.openstreetmap.josm.tools.Logging
 import kotlin.random.Random
 
@@ -30,8 +31,8 @@ class NaprService(
         withContext(ioDispatcher) {
             centerToBuildings.map { (coordinate, primitive) ->
                 async {
-//                    val fromCache: RawNaprDto? = cache.get(coordinate)
-//                    if (fromCache != null) return@async Triple(coordinate, primitive, fromCache)
+                    val fromCache: RawNaprDto? = Cache.get(coordinate)
+                    if (fromCache != null) return@async Triple(coordinate, primitive, fromCache)
 
                     val response = retryWhen(
                         policy = retryPolicy,
@@ -42,6 +43,7 @@ class NaprService(
                             NaprClient.executeRequest(coordinate)
                         }
                     }
+                    if (response != null && !response.result.isNullOrEmpty()) Cache.put(coordinate, response)
                     response?.let { Triple(coordinate, primitive, it) }
                 }
             }.awaitAll().filterNotNull()
@@ -51,8 +53,6 @@ class NaprService(
         ex is java.io.IOException
 
     private fun isRetryableDto(dto: RawNaprDto?): Boolean {
-        // Пример условия по ответу, если DTO умеет сообщать о временной ошибке/лимите:
-        // return dto?.isTemporaryFailure == true
 //        return false
         return dto?.result.isNullOrEmpty()
     }

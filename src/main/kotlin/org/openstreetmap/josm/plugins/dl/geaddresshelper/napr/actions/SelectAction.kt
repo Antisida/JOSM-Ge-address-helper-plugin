@@ -150,7 +150,7 @@ class SelectAction :
 
                 val primitivesToValidate = GeAddressHelperPlugin.cache.responses.keys.filter { !it.isDeleted }
                 if (primitivesToValidate.isNotEmpty()) {
-                    GeAddressHelperPlugin.runEgrnValidation(primitivesToValidate)
+                    GeAddressHelperPlugin.runValidation(primitivesToValidate)
                     Logging.info("finish validate: $primitivesToValidate")
                 }
 

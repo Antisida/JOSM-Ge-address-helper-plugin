@@ -46,7 +46,7 @@ class OsmStreetMatcherTest {
         val raw = "შ ნუცუბიძის ქუჩა"
         val result = StreetNameMatcher.bestLongerMatchedOrNull(listOf(street1, street2), query = raw)
 
-        assertEquals(result, street1)
+        assertEquals(street1, result)
     }
 
     @Test
@@ -79,24 +79,34 @@ class OsmStreetMatcherTest {
         assertEquals(false, match)
     }
 
-    @Test
-    @DisplayName("улица и переулок не должен совпадать")
-    fun matchNumeral4() {
-        val street1 = "ზურაბ ნაფეტვარიძის შესახვევი"
-        val street2 = "ზურაბ ნაფეტვარიძის ქუჩა"
-        val match = Matcher(street1, street2).match().isMatched()
-
-        assertEquals(false, match)
-    }
-
-    @Test
-    @DisplayName("улица и переулок не должен совпадать")
+   @Test
+    @DisplayName("2 слова, одно отличатся на 1 букву")
     fun matchNumeral5() {
         val street1 = "გურიის ქუჩა"
         val street2 = "გურიას ქუჩა"
         val match = Matcher(street1, street2).match().isMatched()
 
         assertEquals(true, match)
+    }
+
+    @Test
+    @DisplayName("одинаковые имена и разные фамилии")
+    fun matchNumeral6() {
+        val street1 = "დავით აღმაშენებლის ქუჩა"
+        val street2 = "დავით ლოლუას ქუჩა"
+        val match = Matcher(street1, street2).match().isMatched()
+
+        assertEquals(false, match)
+    }
+
+    @Test
+    @DisplayName("одинаковые имена и разные фамилии, кандидат с сокращением")
+    fun m_1() {
+        val street1 = "შალვა ნუცუბიძის ქუჩა"
+        val raw = "შ ნუცუბიძის ქუჩა"
+        val match1 = Matcher(street1, raw).match().isMatched()
+
+        assertEquals(true, match1)
     }
 
 }

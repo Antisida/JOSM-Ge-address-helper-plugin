@@ -291,6 +291,6 @@ fun ParseContext.replace(regex: Regex, replacement: String, vararg availableFlag
 
 
 fun ParseContext.log(logPattern: String): ParseContext {
-    Logging.debug("$logPattern: $this")
+    Logging.trace("$logPattern: $this")
     return this
 }
