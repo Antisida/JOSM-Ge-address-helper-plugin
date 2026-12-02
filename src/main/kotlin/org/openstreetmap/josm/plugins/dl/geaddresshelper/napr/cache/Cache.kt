@@ -15,6 +15,9 @@ object Cache {
     private val DEFAULT_TTL: Duration = 30.minutes
     private val timeSource: TimeSource = TimeSource.Monotonic
 
+    private val cleanupInterval: Duration = 5.minutes
+    private var lastCleanupMark: TimeMark = timeSource.markNow()
+
     private data class CacheEntry(
         val value: RawNaprDto,
         val expiresAt: TimeMark?
@@ -38,7 +41,10 @@ object Cache {
         }
 
         lock.withLock {
-            clearExpiredLocked()
+            if (lastCleanupMark.elapsedNow() >= cleanupInterval) {
+                clearExpiredLocked()
+                lastCleanupMark = timeSource.markNow()
+            }
             store[key] = CacheEntry(value = value, expiresAt = expiresAt)
         }
     }

@@ -109,4 +109,14 @@ class OsmStreetMatcherTest {
         assertEquals(true, match1)
     }
 
+    @Test
+    @DisplayName("фамили и имя плюс фамилия")
+    fun b_2() {
+        val street1 = "შალვა ნუცუბიძის ქუჩა"
+        val raw = "ნუცუბიძის ქუჩა"
+        val match1 = Matcher(street1, raw).match().isMatched()
+
+        assertEquals(true, match1)
+    }
+
 }

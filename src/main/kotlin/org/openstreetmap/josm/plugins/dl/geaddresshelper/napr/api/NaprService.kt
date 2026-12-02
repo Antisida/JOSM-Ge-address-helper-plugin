@@ -32,7 +32,10 @@ class NaprService(
             centerToBuildings.map { (coordinate, primitive) ->
                 async {
                     val fromCache: RawNaprDto? = Cache.get(coordinate)
-                    if (fromCache != null) return@async Triple(coordinate, primitive, fromCache)
+                    if (fromCache != null) {
+                        Logging.debug("Cached: $coordinate -> $fromCache")
+                        return@async Triple(coordinate, primitive, fromCache)
+                    }
 
                     val response = retryWhen(
                         policy = retryPolicy,
@@ -50,7 +53,7 @@ class NaprService(
         }
 
     private fun isTransientNetworkError(ex: Throwable): Boolean =
-        ex is java.io.IOException
+        ex is java.io.IOException && ex.cause !is InterruptedException
 
     private fun isRetryableDto(dto: RawNaprDto?): Boolean {
 //        return false
@@ -77,7 +80,6 @@ class NaprService(
         while (true) {
             try {
                 val result = requestFunction()
-                //если надо проверить результат
                 if (attempt < policy.maxRetries && shouldRetryResult(result)) {
                     attempt++
                     delay(withJitter(currentDelay))
@@ -88,9 +90,10 @@ class NaprService(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
+                if (isThreadInterrupted(e)) throw e
                 if (attempt >= policy.maxRetries || !shouldRetryException(e)) {
                     //после всех неуспешных ретраев
-                    null
+                    return null
                     //throw e
                 }
                 attempt++
@@ -105,4 +108,8 @@ class NaprService(
         val jitter = (baseDelayMs * 0.2 * Random.nextDouble()).toLong()
         return baseDelayMs + jitter
     }
+
+    fun isThreadInterrupted(ex: Throwable): Boolean =
+        ex is InterruptedException || (ex is java.io.IOException && ex.cause is InterruptedException)
+
 }

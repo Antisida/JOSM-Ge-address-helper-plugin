@@ -32,7 +32,7 @@ object NaprClient {
     private fun decode(response: HttpResponse<String>): RawNaprDto? {
         if (response.statusCode() != 200) return null
 
-        return Json.parse(response.body().toString(), RawNaprDto::class.java)
+        return Json.parse(response.body(), RawNaprDto::class.java)
     }
 
     private fun toLonLatString(coordinate: EastNorth): Pair<String, String> {

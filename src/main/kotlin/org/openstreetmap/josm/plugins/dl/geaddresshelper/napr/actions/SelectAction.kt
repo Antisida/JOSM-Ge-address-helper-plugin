@@ -1,5 +1,7 @@
 package org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.actions
 
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.runBlocking
 import org.openstreetmap.josm.actions.JosmAction
 import org.openstreetmap.josm.command.Command
@@ -39,7 +41,9 @@ import org.openstreetmap.josm.tools.Logging
 import org.openstreetmap.josm.tools.Shortcut
 import java.awt.event.ActionEvent
 import java.awt.event.KeyEvent
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.swing.JOptionPane
+import kotlin.coroutines.cancellation.CancellationException
 
 class SelectAction :
     JosmAction(
@@ -93,13 +97,29 @@ class SelectAction :
             selectedBuildings.map { osmPrimitive -> Pair(GeometryHelper.getPointIntoPolygon(osmPrimitive), osmPrimitive) }
 
         object : PleaseWaitRunnable(I18n.tr("Fetching data from napr.gov.ge...")) {
+            private val fetchingJob: Job = SupervisorJob()
+            private val cancelledByUser = AtomicBoolean(false)
+
             var naprResults: List<Triple<EastNorth, OsmPrimitive, RawNaprDto>> = emptyList()
 
             override fun realRun() {
-                naprResults = runBlocking { naprService.fetchData(centerToBuilding) }
+                try {
+                    naprResults = runBlocking(fetchingJob) { naprService.fetchData(centerToBuilding) }
+                } catch (_: CancellationException) {
+                    naprResults = emptyList()
+                } catch (e: Throwable) {
+                    naprResults = emptyList()
+                    if (isThreadInterrupted(e)) {
+                        fetchingJob.cancel()
+                        Thread.currentThread().interrupt()
+                    } else {
+                        throw e
+                    }
+                }
             }
 
             override fun finish() {
+                if (cancelledByUser.get() || fetchingJob.isCancelled) return
 
                 val parsingResults: MutableList<ParseResult> = mutableListOf()
                 for (naprResult in naprResults.filter { it.third.isUseful() }) {
@@ -163,6 +183,8 @@ class SelectAction :
             }
 
             override fun cancel() {
+                cancelledByUser.set(true)
+                fetchingJob.cancel()
                 Logging.info("Запрос был отменен пользователем.")
             }
         }.run()
@@ -175,5 +197,9 @@ class SelectAction :
         return listOf(N_ValidationRecord(eastNorth, parseResult))
     }
 
+    private fun isThreadInterrupted(ex: Throwable): Boolean =
+        ex is InterruptedException ||
+                (ex is java.io.IOException && ex.cause is InterruptedException) ||
+                Thread.currentThread().isInterrupted
 
 }
