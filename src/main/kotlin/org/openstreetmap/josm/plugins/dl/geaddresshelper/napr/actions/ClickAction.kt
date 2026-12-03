@@ -5,6 +5,7 @@ import org.openstreetmap.josm.command.AddCommand
 import org.openstreetmap.josm.command.Command
 import org.openstreetmap.josm.command.SequenceCommand
 import org.openstreetmap.josm.data.UndoRedoHandler
+import org.openstreetmap.josm.data.coor.EastNorth
 import org.openstreetmap.josm.gui.MainApplication
 import org.openstreetmap.josm.gui.MapFrame
 import org.openstreetmap.josm.gui.Notification
@@ -87,7 +88,7 @@ class ClickAction :
         val dataSet = layerManager.editDataSet
         val mouseEastNorth = mapView.getEastNorth(event.x, event.y)
 
-        val naprDto: RawNaprDto? = NaprClient.executeRequest(mouseEastNorth)
+        val naprDto: RawNaprDto? = executeRequest(mouseEastNorth)
 
         val dataString = naprDto?.getDataString()
         if (!dataString.isNullOrEmpty()) {
@@ -150,5 +151,13 @@ class ClickAction :
 
     override fun doKeyReleased(e: KeyEvent?) {
         // Do nothing
+    }
+
+    private fun executeRequest(mouseEastNorth : EastNorth) : RawNaprDto? {
+        try {
+            return NaprClient.executeRequest(mouseEastNorth)
+        } catch (_: Throwable) {
+            return  null
+        }
     }
 }

@@ -6,7 +6,7 @@ object StreetNameMatcher {
 
     fun findBestOrNull(streets: List<OsmPrimitive>, query: String): String? {
         val candidateNames: List<String> = streets
-            .map { listOfNotNull(it.get("name"), it.get("alt_name"), it.get("old_name"), it.get("short_name")) }
+            .map { listOfNotNull(it.get("name")/*, it.get("alt_name"), it.get("old_name"), it.get("short_name")*/) }
             .flatten()
         return bestLongerMatchedOrNull(candidateNames, query)
     }
@@ -27,7 +27,7 @@ object StreetNameMatcher {
     }
 
     fun String.shorterThen(string: String): Boolean {
-        return this.clean().length < string.clean().length
+        return string.clean().length - this.clean().length > 2
     }
 
 }
