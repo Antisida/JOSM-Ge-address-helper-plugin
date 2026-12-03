@@ -19,7 +19,7 @@ plugins {
 }
 
 group 'org.openstreetmap.josm.plugins.dl.geaddresshelper'
-version '18'
+version '19'
 
 repositories {
     mavenCentral()
