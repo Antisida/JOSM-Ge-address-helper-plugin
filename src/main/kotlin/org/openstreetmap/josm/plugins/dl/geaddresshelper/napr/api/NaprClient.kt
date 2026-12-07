@@ -31,7 +31,6 @@ object NaprClient {
 
     private fun decode(response: HttpResponse<String>): RawNaprDto? {
         if (response.statusCode() != 200) return null
-
         return Json.parse(response.body(), RawNaprDto::class.java)
     }
 

@@ -10,6 +10,7 @@ import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAPR_WARN_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.REMOVE_ME
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.parsers.ParsingFlag
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.parsers.dto.Address
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.Transliterator
 
 val forBuildingFunction: (List<String>, Address?, Map<String, String>) -> Map<String, String> =
@@ -64,7 +65,7 @@ val forStreetFunction: (List<String>, Address?, Map<String, String>) -> Map<Stri
                     address.places.map { place -> place.name + " : " + Transliterator.transliterate(place.getStatusWithName()) })
             )
 //              tags.putAll(toTagsIndexed("napr:pl:tr", address.places.map { place -> Transliterator.transliterate(place.getStatusWithName()) }))
-            tags.put("name", address.street.extractedName)
+            tags.put(NAME_TAG, address.street.extractedName)
 
             tags.put(NAPR_ADDR_TAG, address.source)
         }

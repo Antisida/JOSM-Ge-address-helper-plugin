@@ -19,7 +19,8 @@ object CommandHelper {
     fun toChangeCommandsSimple(tags: Map<String, String>, osmPrimitives: List<OsmPrimitive>): List<Command> {
         val commands: MutableList<Command> = mutableListOf()
         for (osmPrimitive in osmPrimitives) {
-            toChangeCommandsSimple(tags, osmPrimitive).forEach { commands.add(it) }
+            toChangeCommandsSimple(tags, osmPrimitive)
+                .forEach { commands.add(it) }
         }
         return commands
     }

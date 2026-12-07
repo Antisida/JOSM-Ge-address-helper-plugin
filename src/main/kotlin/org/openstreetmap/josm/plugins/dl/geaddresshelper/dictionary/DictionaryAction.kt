@@ -45,12 +45,11 @@ class DictionaryAction :
 
     override fun actionPerformed(e: ActionEvent?) {
         val dataSet: DataSet = OsmDataManager.getInstance().editDataSet ?: return
-        val selectedStreets =
-            dataSet.selected.filter { p ->
-                p.type == OsmPrimitiveType.WAY
-                        && p.hasKey("highway")
-                        && (p.hasKey(NAME_TAG) || p.hasKey(NAME_KA_TAG) || p.hasKey(NAME_RU_TAG) || p.hasKey(NAME_EN_TAG))
-            }
+        val selectedStreets = dataSet.selected.filter { p ->
+            p.type == OsmPrimitiveType.WAY
+                    && p.hasKey("highway")
+                    && (p.hasKey(NAME_TAG) || p.hasKey(NAME_KA_TAG) || p.hasKey(NAME_RU_TAG) || p.hasKey(NAME_EN_TAG))
+        }
         val commands: MutableList<Command> = mutableListOf()
         val changed: MutableList<OsmPrimitive> = mutableListOf()
         for (street in selectedStreets) {
@@ -58,19 +57,18 @@ class DictionaryAction :
             val nameKa: String? = street.get(NAME_KA_TAG)
             val nameEn: String? = street.get(NAME_EN_TAG)
             val nameRu: String? = street.get(NAME_RU_TAG)
-            if (name == null || nameKa == null || nameEn == null || nameRu == null) {
-                val tags = mutableMapOf<String, String>()
-                val found = StreetDictionary.getFirstNotNullOrNull(name, nameKa, nameRu, nameEn)
-                if (found != null) {
-                    if (name == null) tags.put(NAME_TAG, found.nameKa)
-                    if (nameKa == null) tags.put(NAME_KA_TAG, found.nameKa)
-                    if (nameEn == null) tags.put(NAME_EN_TAG, found.nameEn)
-                    if (nameRu == null) tags.put(NAME_RU_TAG, found.nameRu)
-                    changed.add(street)
-                }
-                val changeBuildingCommands = CommandHelper.toChangeCommands(tags, street)
-                commands.addAll(changeBuildingCommands)
+
+            val tags = mutableMapOf<String, String>()
+            val found = StreetDictionary.getFirstNotNullOrNull(name, nameKa, nameRu, nameEn)
+            if (found != null) {
+                tags.put(NAME_TAG, found.nameKa)
+                tags.put(NAME_KA_TAG, found.nameKa)
+                tags.put(NAME_EN_TAG, found.nameEn)
+                tags.put(NAME_RU_TAG, found.nameRu)
+                changed.add(street)
             }
+            val changeBuildingCommands = CommandHelper.toChangeCommands(tags, street)
+            commands.addAll(changeBuildingCommands)
         }
         if (commands.isNotEmpty()) {
             val command: Command = SequenceCommand(I18n.tr("Added by GeorgiaAddressHelper"), commands)

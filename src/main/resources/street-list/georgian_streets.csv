@@ -2244,6 +2244,8 @@ XII შესახვევი,12th Lane,12-й переулок
 ექვთიმე თაყაიშვილის I ჩიხი,Ekvtime Taqaishvili 1st Dead End,1-й тупик Эквтиме Такаишвили
 ექვთიმე თაყაიშვილის II ჩიხი,Ekvtime Taqaishvili 2nd Dead End,2-й тупик Эквтиме Такаишвили
 ექვთიმე თაყაიშვილის III ჩიხი,Ekvtime Taqaishvili 3rd Dead End,3-й тупик Эквтиме Такаишвили
+ექვთიმე თაყაიშვილის IV ჩიხი,Ekvtime Taqaishvili 4th Dead End,4-й тупик Эквтиме Такаишвили
+ექვთიმე თაყაიშვილის V ჩიხი,Ekvtime Taqaishvili 5th Dead End,5-й тупик Эквтиме Такаишвили
 ექვთიმე თაყაიშვილის ქუჩა,Ekvtime Taqaishvili Street,улица Эквтиме Такаишвили
 ექვთიმე მთაწმინდელის I ჩიხი,Ekvtime Mtatsmindeli 1st Dead End,1-й тупик Эквтиме Мтацминдели
 ექვთიმე მთაწმინდელის ქუჩა,Ekvtime Mtatsmindeli Street,улица Эквтиме Мтацминдели
@@ -2805,6 +2807,7 @@ XII შესახვევი,12th Lane,12-й переулок
 თედო რაზიკაშვილის ჩიხი,Tedo Razikashvili Dead End,тупик Тедо Разикашвили
 თედო სახოკიას I შესახვევი,Tedo Sakhokia 1st Lane,1-й переулок Тедо Сахокия
 თედო სახოკიას I ჩიხი,Tedo Sakhokia 1st Dead End,1-й тупик Тедо Сахокия
+თედო სახოკიას II ჩიხი,Tedo Sakhokia 2nd Dead End,2-й тупик Тедо Сахокия
 თედო სახოკიას II შესახვევი,Tedo Sakhokia 2nd Lane,2-й переулок Тедо Сахокия
 თედო სახოკიას ქუჩა,Tedo Sakhokia Street,улица Тедо Сахокия
 თევდორე მღვდელის ქუჩა,Tevdore Mghvdeli Street,улица Тевдоре Мгвдели
@@ -4967,8 +4970,8 @@ XII შესახვევი,12th Lane,12-й переулок
 საფერავის I ჩიხი,Saperavi 1st Dead End,1-й тупик Саперави
 საფერავის II ჩიხი,Saperavi 2nd Dead End,2-й тупик Саперави
 საფერავის ქუჩა,Saperavi Street,улица Саперави
-საფო მგელაძის I გასასვლელი,Sapo Mgeladze 1st Exit,1-й съезд Сапо Мгеладзе
-საფო მგელაძის ქუჩა,Sapo Mgeladze Street,улица Сапо Мгеладзе
+საფო მგელაძის I გასასვლელი,Sapo Mgeladze 1st Exit,1-й съезд Сафо Мгеладзе
+საფო მგელაძის ქუჩა,Sapo Mgeladze Street,улица Сафо Мгеладзе
 საქარას ქუჩა,Sakara Street,улица Сакара
 საქართველოს ერთიანობისთვის მებრძოლთას ქუჩა,Sakartvelos Ertianobistvis Mebrdzoltas Street,улица Сакартвелос Эртианобиствис Мебрдзолтас
 ქარხნის ქუჩა,Karkhana Street,Фабричная улица
@@ -5986,6 +5989,8 @@ XII შესახვევი,12th Lane,12-й переулок
 ვარლამ განგიას ქუჩა,Varlam Gangia Street,улица Варлама Гангиа
 აკაკი ელიავას ქუჩა,Akaki Eliava Street,улица Акаки Элиава
 აკაკი ელიავას I ჩიხი,Akaki Eliava 1st Dead End,1-й тупик Акаки Элиава
+აკაკი ელიავას II ჩიხი,Akaki Eliava 2nd Dead End,2-й тупик Акаки Элиава
+აკაკი ელიავას III ჩიხი,Akaki Eliava 3rd Dead End,3-й тупик Акаки Элиава
 შოთა ჩიქობავას ქუჩა,Shota Chikobava Street,улица Шота Чикобава
 მიხეილ ქურდოვანიძის ქუჩა,Mikheil Kurdovanidze Street,улица Михаила Курдованидзе
 ლევან თეფანიას ქუჩა,Levan Tepania Street,улица Левана Тепания
@@ -6059,3 +6064,73 @@ XII შესახვევი,12th Lane,12-й переулок
 ქუთაისის II შესახვევი,Kutaisi 2nd Lane,2-й переулок Кутаиси
 ქუთაისის III შესახვევი,Kutaisi 3rd Lane,3-й переулок Кутаиси
 ტეხურის ქუჩა,Tekhuri Street,улица Техури
+ზუგდიდის I ჩიხი,Zugdidi 1st Dead End,1-й тупик Зугдиди
+ზუგდიდის II ჩიხი,Zugdidi 2nd Dead End,2-й тупик Зугдиди
+ზუგდიდის III ჩიხი,Zugdidi 3rd Dead End,3-й тупик Зугдиди
+რეზო თაბუკაშვილის ქუჩა,Rezo Tabukashvili Street,улица Резо Табукашвили
+დავით ლოლუას I ჩიხი,David Lolua 1st Dead End,1-й тупик Давида Лолуа
+დავით ლოლუას II ჩიხი,David Lolua 2nd Dead End,2-й тупик Давида Лолуа
+დავით ლოლუას III ჩიხი,David Lolua 3rd Dead End,3-й тупик Давида Лолуа
+არსენას I ჩიხი,Arsen 1st Dead End,1-й тупик Арсена
+არსენას II ჩიხი,Arsen 2nd Dead End,2-й тупик Арсена
+არსენას III ჩიხი,Arsen 3rd Dead End,3-й тупик Арсена
+ნოკო ხურციას ქუჩა,Noko Khurtsia Street,улица Ноко Хурция
+ალექსი ბერის ქუჩა,Alexi Beri Street,улица Алекси Бери
+იოსებ სტალინის ქუჩა,Ioseb Stalin Street,улица Иосифа Сталина
+ინდიკო სანაიას ქუჩა,Indiko Sanaia Street,улица Индико Саная
+ინდიკო სანაიას I ჩიხი,Indiko Sanaia 1st Dead End,1-й тупик Индико Саная
+რემა შელეგიას ქუჩა,Rema Shelegia Street,улица Рема Шалегия
+ჯიხას I ჩიხი,Jikha 1st Dead End,1-й тупик Джикхи
+ალექსანდრე ლომიას ქუჩა,Aleksandre Lomia Street,улица Александре Ломиа
+იოსებ სტალინის II შესახვევი,Ioseb Stalin 2nd Lane,2-й переулок Иосифа Сталина
+იოსებ სტალინის I შესახვევი,Ioseb Stalin 1st Lane,1-й переулок Иосифа Сталина
+თედო სახოკიას შესახვევი,Tedo Sakhokia Lane,переулок Тедо Сахокия
+კიტა მეგრელიძის ქუჩა,Kita Megrelidze Street,улица Киты Мегрелидзе
+კიტა მეგრელიძის I ჩიხი,Kita Megrelidze 1st Dead End,1-й тупик Киты Мегрелидзе
+კიტა მეგრელიძის II ჩიხი,Kita Megrelidze 2nd Dead End,2-й тупик Киты Мегрелидзе
+კიტა მეგრელიძის III ჩიხი,Kita Megrelidze 3rd Dead End,3-й тупик Киты Мегрелидзе
+კიტა მეგრელიძის IV ჩიხი,Kita Megrelidze 4th Dead End,4-й тупик Киты Мегрелидзе
+ტუღუშის ქუჩა,Tughushi Street,улица Тугуши
+კიტა მეგრელიძის I შესახვევი,Kita Megrelidze 1st Lane,1-й переулок Киты Мегрелидзе
+კიტა მეგრელიძის II შესახვევი,Kita Megrelidze 2nd Lane,2-й переулок Киты Мегрелидзе
+კიტა მეგრელიძის III შესახვევი,Kita Megrelidze 3rd Lane,3-й переулок Киты Мегрелидзе
+კიტა მეგრელიძის IV შესახვევი,Kita Megrelidze 4th Lane,4-й переулок Киты Мегрелидзе
+ქადეიშვილის ქუჩა,Kadeishvili Street,улица Кадеишвили
+ზვანის ქუჩა,Zvani Street,улица Звани
+იაკობ გოგებაშვილის ქუჩა,Iakob Gogebashvili Street,улица Якоба Гогебашвили
+ნუკრი სეფერთელაძის ქუჩა,Nukri Seperteladze Street,улица Нукри Сепертеладзе
+არსენა ჯორჯიაშვილის I შესახვევი,Arsena Jorjiashvili 1st Lane,1-й переулок Арсена Джорджиашвили
+არსენა ჯორჯიაშვილის II შესახვევი,Arsena Jorjiashvili 2nd Lane,2-й переулок Арсена Джорджиашвили
+ჟღენტის ქუჩა,Zhghenti Street,улица Жгенти
+ნიკო ნიკოლაძის I ჩიხი,Niko Nikoladze 1st Dead End,1-й тупик Нико Николадзе
+ალექსანდრე გრიბოედოვის I შესახვევი,Alexander Griboyedov 1st Lane,1-й переулок Александра Грибоедова
+ალექსანდრე გრიბოედოვის II შესახვევი,Alexander Griboyedov 2nd Lane,2-й переулок Александра Грибоедова
+ალექსანდრე გრიბოედოვის III შესახვევი,Alexander Griboyedov 3rd Lane,3-й переулок Александра Грибоедова
+ალექსანდრე გრიბოედოვის IV შესახვევი,Alexander Griboyedov 4th Lane,4-й переулок Александра Грибоедова
+წმინდა გიორგის I შესახვევი,Tsminda Giorgi 1st Lane,1-й переулок Цминда Гиорги
+წმინდა გიორგის II შესახვევი,Tsminda Giorgi 2nd Lane,2-й переулок Цминда Гиорги
+წმინდა გიორგის III შესახვევი,Tsminda Giorgi 3rd Lane,3-й переулок Цминда Гиорги
+წმინდა გიორგის IV შესახვევი,Tsminda Giorgi 4th Lane,4-й переулок Цминда Гиорги
+ნოდარ დუმბაძის I შესახვევი,Nodar Dumbadze 1st Lane,1-й переулок Нодара Думбадзе
+ნოდარ დუმბაძის II შესახვევი,Nodar Dumbadze 2nd Lane,2-й переулок Нодара Думбадзе
+ნოდარ დუმბაძის III შესახვევი,Nodar Dumbadze 3rd Lane,3-й переулок Нодара Думбадзе
+ნოდარ დუმბაძის IV შესახვევი,Nodar Dumbadze 4th Lane,4-й переулок Нодара Думбадзе
+გურიელის ქუჩა,Gurieli Street,улица Гуриели
+კონსტანტინე ლესელიძის I შესახვევი,Konstantine Leselidze 1st Lane,1-й переулок Константина Леселидзе
+კონსტანტინე ლესელიძის II შესახვევი,Konstantine Leselidze 2nd Lane,2-й переулок Константина Леселидзе
+კონსტანტინე ლესელიძის III შესახვევი,Konstantine Leselidze 3rd Lane,3-й переулок Константина Леселидзе
+ჯანაშიას ქუჩა,Janashia Street,улица Джанашия
+ქორიძის ქუჩა,Koridze Street,улица Коридзе
+ანდღულაძის ქუჩა,Andghuladze Street,улица Андгуладзе
+ომიანე კაჭარავას ქუჩა,Omiane Kocharava Street,улица Омиане Качарава
+შალვა ელიავას ქუჩა,Shalva Eliava Street,улица Шалвы Элиава
+ვლადიმერ დემურიას ქუჩა,Vladimir Demuria Street,улица Владимира Демурия
+გორის I შესახვევი,Gori 1st Lane,1-й переулок Гори
+ნოე შონიას ქუჩა,Noe Shonia Street,улица Ноэ Шония
+მშვიდობის II შესახვევი,Mshvidoba 2nd Lane,2-й переулок Мшвидоба
+თამაზ კანკიას ქუჩა,Tamaz Kankia Street,улица Тамаза Канкия
+ალექსანდრე არჩაიას I ჩიხი,Aleksandre Archaia 1st Dead End,1-й тупик Александра Арчаи
+ალექსანდრე არჩაიას ქუჩა,Aleksandre Archaia Street,улица Александра Арчаи
+ალექსანდრე არჩაიას შესახვევი,Aleksandre Archaia Lane,переулок Александра Арчаи
+ნოე შონიას I ჩიხი,Noe Shonia 1st Lane,1-й переулок Ноэ Шония
+ახალგაზრდობის ხეივანი,Akhalgazrdobi Alley,аллея Ахалгазрдоби
