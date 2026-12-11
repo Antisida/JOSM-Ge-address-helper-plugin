@@ -23,6 +23,7 @@ import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.CommandHelper
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_EN_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_KA_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_RU_TAG
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.funs.containsStreetsOnly
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.funs.getStreets
 import org.openstreetmap.josm.tools.I18n
@@ -107,24 +108,41 @@ class ClickAction :
             //пытаемся присвоить улице имя
             var streetSuccess = false
             if (dataSet.selected.containsStreetsOnly()) {
-                val distinctByStreet = parsedAddresses.distinctBy { it.street.extractedName }
-                if (distinctByStreet.size == 1) {
-                    val found: StreetTranslation? = StreetDictionary.getByNameOrNull(distinctByStreet[0].street.extractedName)
-                    val nameTags = mutableMapOf<String, String>()
-                    if (found != null) {
-                        nameTags.put(NAME_KA_TAG, found.nameKa)
-                        nameTags.put(NAME_EN_TAG, found.nameEn)
-                        nameTags.put(NAME_RU_TAG, found.nameRu)
-                    }
-                    val tags = forStreetFunction.invoke(naprDto.getDataString(), distinctByStreet[0], nameTags)
+                val distinctByName = parsedAddresses.distinctBy { it.street.extractedName }
+                if (distinctByName.size == 1) {
                     val streets = dataSet.selected.getStreets()
+                    val extractedName = distinctByName[0].street.extractedName
+                    val found: StreetTranslation? = StreetDictionary.getByNameOrNull(extractedName)
+                    val tagsForApply = mutableMapOf<String, String>()
+                    if (found != null) {
+                        //если улица нашлась в словаре - ставим теги
+                        tagsForApply.put(NAME_KA_TAG, found.nameKa)
+                        tagsForApply.put(NAME_EN_TAG, found.nameEn)
+                        tagsForApply.put(NAME_RU_TAG, found.nameRu)
+                    } else {
+                        //если не нашлась. Ставим теги name и name:ka. И удаляем теги name:en и name:ru если старое название не равно полученному.
+                        tagsForApply.put(NAME_KA_TAG, extractedName)
+                        for (street in streets) {
+                            if (street[NAME_TAG] != extractedName) {
+                                val deleteTagsCommands =
+                                    CommandHelper.toRemoveTagCommands(listOf(NAME_KA_TAG, NAME_EN_TAG, NAME_RU_TAG), listOf(street))
+                                commands.addAll(deleteTagsCommands)
+                            }
+                        }
+                    }
+                    val tags = forStreetFunction.invoke(naprDto.getDataString(), distinctByName[0], tagsForApply)
 
-                    val chStreetCommands = CommandHelper.toChangeCommandsSimple(tags, streets)
-                    commands.addAll(chStreetCommands)
+                    val applyTagsCommands = CommandHelper.toChangeCommandsSimple(tags, streets)
+
+//                    if (nameTagsForDelete.isNotEmpty()) {
+//                        val deleteTagsCommands = CommandHelper.toRemoveTagCommands(nameTagsForDelete, streets)
+//                    }
+//todo добавить в валидатор. Валидатор: если произошла перезапись названия улицы, то проверять наличие названий на других языках и подсвечивать если они еть
+                    commands.addAll(applyTagsCommands)
 
                     streetSuccess = true
                 } else {
-                    val joinStreetNames = distinctByStreet.joinToString(separator = "\n", prefix = "\n") { it.street.extractedName }
+                    val joinStreetNames = distinctByName.joinToString(separator = "\n", prefix = "\n") { it.street.extractedName }
                     val msg = I18n.tr("Ambiguity: $joinStreetNames")
                     Notification(msg).setIcon(JOptionPane.WARNING_MESSAGE).show()
                 }
@@ -153,11 +171,11 @@ class ClickAction :
         // Do nothing
     }
 
-    private fun executeRequest(mouseEastNorth : EastNorth) : RawNaprDto? {
+    private fun executeRequest(mouseEastNorth: EastNorth): RawNaprDto? {
         try {
             return NaprClient.executeRequest(mouseEastNorth)
         } catch (_: Throwable) {
-            return  null
+            return null
         }
     }
 }

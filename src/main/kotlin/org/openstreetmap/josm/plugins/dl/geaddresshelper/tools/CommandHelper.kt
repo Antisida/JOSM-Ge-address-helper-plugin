@@ -32,4 +32,12 @@ object CommandHelper {
         }
         return commands
     }
+
+    fun toRemoveTagCommands(tags: List<String>, osmPrimitives: List<OsmPrimitive>): List<Command> {
+        val commands: MutableList<Command> = mutableListOf()
+        for (tag in tags) {
+            commands.add(ChangePropertyCommand(osmPrimitives, tag, null))
+        }
+        return commands
+    }
 }

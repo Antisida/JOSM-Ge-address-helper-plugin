@@ -17,7 +17,12 @@ import org.openstreetmap.josm.plugins.dl.geaddresshelper.deletion.DeleteTmpActio
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.deletion.UploadFilter
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.dictionary.DictionaryAction
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.actions.ClickAction
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.actions.OverrideSelectAction
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.actions.SelectAction
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.api.NaprService
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.result.strategy.AddAddressStrategy
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.result.strategy.CreateNodeStrategy
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.result.strategy.DoubleAddrStrategy
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.numberstreetgenerator.NumGeneratorToggleDialog
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.GeometryHelper
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.uploadhooks.PluginCacheCleaner
@@ -41,11 +46,18 @@ class GeAddressHelperPlugin(info: PluginInformation) : Plugin(info) {
         lateinit var versionInfo: String
 
         val cache: N_ValidationCache = N_ValidationCache()
+        val naprService = NaprService()
+
+        val addrCreateStrategy = AddAddressStrategy()
+        val createNodeStrategy = CreateNodeStrategy()
+        val doubleAddrStrategy = DoubleAddrStrategy()
 
         val uploadFilter: UploadFilter = UploadFilter()
         val pluginCacheCleaner: PluginCacheCleaner = PluginCacheCleaner()
 
+//        val selectAction: SelectAction = SelectAction()
         val selectAction: SelectAction = SelectAction()
+        val overrideSelectAction: OverrideSelectAction = OverrideSelectAction()
         val clickAction: ClickAction = ClickAction()
         val dictionaryAction: DictionaryAction = DictionaryAction()
         val deleteTmpAction: DeleteTmpAction = DeleteTmpAction()
@@ -108,6 +120,7 @@ class GeAddressHelperPlugin(info: PluginInformation) : Plugin(info) {
         subMenu.add(clickAction)
         subMenu.add(dictionaryAction)
         subMenu.add(deleteTmpAction)
+        subMenu.add(overrideSelectAction)
 
         menu.add(subMenu)
     }

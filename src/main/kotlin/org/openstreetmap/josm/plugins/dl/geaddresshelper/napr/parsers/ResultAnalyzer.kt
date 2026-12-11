@@ -2,22 +2,19 @@ package org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.parsers
 
 import org.openstreetmap.josm.data.osm.OsmPrimitive
 import org.openstreetmap.josm.data.osm.TagMap
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.GeAddressHelperPlugin
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.parsers.dto.ParseResult
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.result.strategy.ResultStrategy
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.ADDR_HOUSENUMBER_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.ADDR_STREET_TAG
-import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.parsers.dto.ParseResult
-import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.result.strategy.AddAddressStrategy
-import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.result.strategy.CreateNodeStrategy
-import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.result.strategy.DoubleAddrStrategy
-import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.result.strategy.ResultStrategy
 import org.openstreetmap.josm.tools.Geometry
 import org.openstreetmap.josm.tools.Geometry.getDistance
-import kotlin.collections.iterator
 
-class ResultSetAnalyzer {
+class ResultAnalyzer {
 
-  private val addrCreateStrategy = AddAddressStrategy()
-  private val createNodeStrategy = CreateNodeStrategy()
-  private val doubleAddrStrategy = DoubleAddrStrategy()
+  private val addrCreateStrategy = GeAddressHelperPlugin.addrCreateStrategy
+  private val createNodeStrategy = GeAddressHelperPlugin.createNodeStrategy
+  private val doubleAddrStrategy = GeAddressHelperPlugin.doubleAddrStrategy
 
   private val addressRegistry: MutableMap<TagMap, MutableSet<OsmPrimitive>> = mutableMapOf()
 

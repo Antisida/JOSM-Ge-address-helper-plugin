@@ -20,6 +20,11 @@ fun DataSet.getNamedStreets(): List<OsmPrimitive> {
     }
 }
 
+fun Collection<OsmPrimitive>.getNamedStreets(): List<OsmPrimitive> {
+    return this.filter { p -> p.hasKey("highway") && p.hasKey("name") && p.type == OsmPrimitiveType.WAY
+    }
+}
+
 private fun Collection<OsmPrimitive>.containsTmpPrimitives(): Boolean {
     return this.any {
         (it.hasTag("fixme", "REMOVE_ME!") || it.hasTag("fixme", "REMOVE ME!") ||

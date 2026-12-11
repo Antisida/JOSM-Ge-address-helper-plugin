@@ -6,7 +6,7 @@ import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.ADDR_HOUSENUMBER_
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.ADDR_STREET_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.BUILDING_TAG
 
-fun Collection<OsmPrimitive>.getBuildings(
+fun Collection<OsmPrimitive>.getBuildingsFiltered(
   ignoreTags: Map<String, List<String>>
 ): List<OsmPrimitive> {
   return this.filter {
