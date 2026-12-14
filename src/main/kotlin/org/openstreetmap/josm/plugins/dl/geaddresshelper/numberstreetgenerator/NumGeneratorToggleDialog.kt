@@ -22,7 +22,6 @@ import org.openstreetmap.josm.tools.Shortcut
 import java.awt.BorderLayout
 import java.awt.Dimension
 import java.awt.FlowLayout
-import java.awt.Font
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
 import java.awt.event.ActionEvent
@@ -74,7 +73,7 @@ class NumGeneratorToggleDialog : ToggleDialog(
             border = BorderFactory.createEmptyBorder(2, 2, 2, 2)
         }
 
-        mainPanel.add(JLabel("Main street:").apply { font = font.deriveFont(Font.BOLD) }.leftAligned())
+        mainPanel.add(JLabel("Main street:")/*.apply { font = font.deriveFont(Font.BOLD) }*/.leftAligned())
         mainPanel.add(mainNumberSelectorPanel.leftAligned())
 
         // Type selection
@@ -84,7 +83,7 @@ class NumGeneratorToggleDialog : ToggleDialog(
             typeGroup.add(typeDeadEndRadio)
             typeMainRadio.isSelected = true
 
-            add(JLabel("Type:").apply { font = font.deriveFont(Font.BOLD) }.leftAligned())
+            add(JLabel("Type:")/*.apply { font = font.deriveFont(Font.BOLD) }*/.leftAligned())
             add(typeMainRadio)
             add(typeLaneRadio)
             add(typeDeadEndRadio)
@@ -159,6 +158,7 @@ class NumGeneratorToggleDialog : ToggleDialog(
 
         namesTextArea.text = tagsText
         addrStreetTextArea.text = addrText
+        this.setTitle(kaFull)
     }
 
     /** Перенести теги на выбранные улицы */

@@ -17,7 +17,7 @@ class ResizedNumberSelectorPanel() : JPanel(FlowLayout(FlowLayout.LEFT, 0, 0)) {
     private val buttonGroup = ButtonGroup()
     private val radioButtons = mutableMapOf<Int, JRadioButton>()
     private val spinner = JSpinner(SpinnerNumberModel(11, 3, 50, 1))
-    private val maxButtonsCount = 30
+    private val maxButtonsCount = 50
 
     /** Переменная запрещающая выполнение слушателя (генерация тегов) при изменении значения в спиннере когда изменяется ширина окна */
     private var isProgrammaticChange = false
