@@ -11,7 +11,7 @@ import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.REMOVE_ME
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.parsers.ParsingFlag
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.parsers.dto.Address
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_TAG
-import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.Transliterator
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.GeEnTransliterator
 
 val forBuildingFunction: (List<String>, Address?, Map<String, String>) -> Map<String, String> =
     { rawString, address, additionalTags ->
@@ -20,7 +20,7 @@ val forBuildingFunction: (List<String>, Address?, Map<String, String>) -> Map<St
         tags.putAll(
             toTagsIndexed(
                 NAPR_PL_TAG,
-                address.places.map { place -> place.name + " : " + Transliterator.transliterate(place.getStatusWithName()) })
+                address.places.map { place -> place.name + " : " + GeEnTransliterator.transliterate(place.getStatusWithName()) })
         )
 //          tags.putAll(toTagsIndexed("napr:pl:tr", address.places.map { place -> Transliterator.transliterate(place.getStatusWithName()) }))
         tags.put("addr:housenumber", address.houseNumber.extractedNumber)
@@ -41,7 +41,7 @@ val forNodeFunction: (List<String>, Address?, Map<String, String>) -> Map<String
                 putAll(
                     toTagsIndexed(
                         NAPR_PL_TAG,
-                        address.places.map { place -> place.name + " : " + Transliterator.transliterate(place.getStatusWithName()) })
+                        address.places.map { place -> place.name + " : " + GeEnTransliterator.transliterate(place.getStatusWithName()) })
                 )
 //                  putAll(toTagsIndexed("napr:pl:tr", address.places.map { place -> Transliterator.transliterate(place.getStatusWithName()) }))
                 put(ADDR_STREET_TAG, address.street.extractedName)
@@ -62,7 +62,7 @@ val forStreetFunction: (List<String>, Address?, Map<String, String>) -> Map<Stri
             tags.putAll(
                 toTagsIndexed(
                     NAPR_PL_TAG,
-                    address.places.map { place -> place.name + " : " + Transliterator.transliterate(place.getStatusWithName()) })
+                    address.places.map { place -> place.name + " : " + GeEnTransliterator.transliterate(place.getStatusWithName()) })
             )
 //              tags.putAll(toTagsIndexed("napr:pl:tr", address.places.map { place -> Transliterator.transliterate(place.getStatusWithName()) }))
             tags.put(NAME_TAG, address.street.extractedName)

@@ -1,6 +1,6 @@
 package org.openstreetmap.josm.plugins.dl.geaddresshelper.tools
 
-object Transliterator {
+object GeEnTransliterator {
 
     private val charMap: Map<Char, String> = mapOf(
         'ა' to "a", 'ბ' to "b", 'გ' to "g", 'დ' to "d", 'ე' to "e",
