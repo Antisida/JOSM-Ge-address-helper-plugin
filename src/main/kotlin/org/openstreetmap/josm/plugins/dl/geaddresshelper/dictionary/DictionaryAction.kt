@@ -16,7 +16,10 @@ import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.CommandHelper
 import org.openstreetmap.josm.tools.I18n
 import org.openstreetmap.josm.tools.Shortcut
+import java.awt.Toolkit
+import java.awt.datatransfer.StringSelection
 import java.awt.event.ActionEvent
+import java.awt.event.InputEvent
 import java.awt.event.KeyEvent
 
 class DictionaryAction :
@@ -43,7 +46,14 @@ class DictionaryAction :
                     MainApplication.getMap().mapView.isActiveLayerDrawable
     }
 
+    private fun shiftPressed(e: ActionEvent?): Boolean {
+        if (e == null) return false
+        return ((e.modifiers and ActionEvent.SHIFT_MASK) != 0 || (e.modifiers and InputEvent.SHIFT_DOWN_MASK) != 0)
+    }
+
     override fun actionPerformed(e: ActionEvent?) {
+        if (shiftPressed(e)) copyAllStreetNameToClipboard()
+
         val dataSet: DataSet = OsmDataManager.getInstance().editDataSet ?: return
         val selectedStreets = dataSet.selected.filter { p ->
             p.type == OsmPrimitiveType.WAY
@@ -76,4 +86,34 @@ class DictionaryAction :
             dataSet.setSelected(changed)
         }
     }
+
+    private fun copyAllStreetNameToClipboard() {
+        val dataSet: DataSet = OsmDataManager.getInstance().editDataSet ?: return
+        val goodStreets: Collection<OsmPrimitive> =
+            dataSet.getPrimitives { street ->
+                val name: String? = street.get(NAME_TAG)
+                val nameKa: String? = street.get(NAME_KA_TAG)
+                val nameEn: String? = street.get(NAME_EN_TAG)
+                val nameRu: String? = street.get(NAME_RU_TAG)
+                street.type == OsmPrimitiveType.WAY
+                        && street.hasKey("highway")
+                        && (name != null && nameRu != null && nameEn != null)
+                        && StreetDictionary.getFirstNotNullOrNull(name, nameKa, nameRu, nameEn) == null
+            }
+
+        val result = goodStreets
+            .distinctBy { Triple(it[NAME_TAG], it[NAME_EN_TAG], it[NAME_RU_TAG]) }
+            .sortedBy { it[NAME_TAG] }
+            .joinToString("\n", "", "") {
+                listOf(it.get(NAME_TAG), it.get(NAME_EN_TAG), it.get(NAME_RU_TAG)).joinToString(",", "", "")
+            }
+
+        copyToClipboard(result)
+    }
+
+    private fun copyToClipboard(text: String) {
+        val clipboard = Toolkit.getDefaultToolkit().systemClipboard
+        clipboard.setContents(StringSelection(text), null)
+    }
+
 }
