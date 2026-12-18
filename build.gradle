@@ -131,3 +131,38 @@ tasks.register('shrinkPluginJar', ProGuardTask) {
 
     printusage layout.buildDirectory.file("proguard-usage.txt")
 }
+
+// Функция для определения папки плагинов JOSM под любую ОС
+def getJosmPluginsDir = {
+    def os = System.getProperty('os.name').toLowerCase()
+    def userHome = System.getProperty('user.home')
+
+    if (os.contains('win')) {
+        def appData = System.getenv('APPDATA') ?: "$userHome/AppData/Roaming"
+        return "$appData/JOSM/plugins"
+    } else if (os.contains('mac')) {
+        return "$userHome/Library/JOSM/plugins"
+    } else {
+        // Linux и другие Unix-системы (с учетом стандарта XDG)
+        def xdgDataHome = System.getenv('XDG_DATA_HOME') ?: "$userHome/.local/share"
+        return "$xdgDataHome/JOSM/plugins"
+    }
+}
+
+//копирование в папку с плагинами
+tasks.register('copyShrinkJar', Copy) {
+    // Явно указываем зависимость, чтобы сначала отработал ProGuard
+    dependsOn 'shrinkPluginJar'
+
+    // Берем выходной файл(ы) из задачи ProGuard
+    from tasks.named('shrinkPluginJar').get().outJarFiles
+
+    // Куда копировать
+    into getJosmPluginsDir()
+}
+
+// Автоматически запускать копирование после ProGuard
+tasks.named('shrinkPluginJar') {
+    finalizedBy 'copyShrinkJar'
+}
+

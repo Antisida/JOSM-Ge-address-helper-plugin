@@ -82,7 +82,8 @@ name:ka, name:ru, name:en, если в словаре есть данные. **�
 
 ## 3. Добавление name, name:ru, name:ka, name:en c помощью словаря  <img height="32" src="src/main/resources/images/g_dict.svg" width="32"/>
 Для выделенных highway ищет в словаре улицу по name, name:ru, name:ka, name:en и проставляет отсутствующие name, name:ru, name:ka, name:en.
-Не заменяет имеющиеся теги.
+> [!CAUTION] 
+> Внимание! Заменяет имеющиеся теги.
 
 ## 4. Генератор нумерованных улиц <img height="32" src="src/main/resources/images/dialogs/123.svg" width="32"/>
 Помогает быстро сгенерировать name, name:ru, name:ka, name:en для улиц с названием типа:
