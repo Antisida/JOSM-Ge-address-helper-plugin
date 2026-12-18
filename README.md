@@ -100,6 +100,9 @@ name:ka, name:ru, name:en, если в словаре есть данные.
 Содержит три панели чекбоксов: Main street (значения: 1-50), Type (значения: Main, Lane, Dead End), Secondary num(значения: 1-50)
 и четыре кнопки: применить к выделенным улицам, применить к выделенным зданиям, скопировать в буфер теги для улицы/здания.
 
+<img src="src/main/resources/images/num_street_generator_img.png"/>
+
+
 ## 5. Удаление временных данных  <img height="32" src="src/main/resources/images/g_delete.svg" width="32"/>
 Удаление временных данных, созданных плагином. 
 
