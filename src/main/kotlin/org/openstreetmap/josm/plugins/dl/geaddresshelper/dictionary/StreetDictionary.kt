@@ -10,20 +10,21 @@ object StreetDictionary {
      * Ключ - названия на грузинском, русском, английском.
      * Значение - StreetTranslate.
      */
-    val streets: Map<String, StreetTranslation> by lazy {
+    val streets: Map<String, StreetData> by lazy {
         val inputStream = javaClass.classLoader.getResourceAsStream(FILE_NAME)
             ?: throw IllegalArgumentException("File $FILE_NAME not found in classpath!")
 
-        val dict: MutableMap<String, StreetTranslation> = HashMap()
+        val dict: MutableMap<String, StreetData> = HashMap()
         BufferedReader(InputStreamReader(inputStream, Charsets.UTF_8))
             .useLines { lines ->
                 lines.drop(1) // заголовок
                     .map { line ->
                         val tokens = line.split(",")
-                        StreetTranslation(
+                        StreetData(
                             nameKa = tokens[0].trim(),
                             nameEn = tokens[1].trim(),
-                            nameRu = tokens[2].trim()
+                            nameRu = tokens[2].trim(),
+                            wikidata = tokens[3].trim(),
                         )
                     }
                     .toSet()
@@ -36,10 +37,10 @@ object StreetDictionary {
         dict
     }
 
-    fun getFirstNotNullOrNull(name: String?, nameKa: String?, nameRu: String?, nameEn: String?): StreetTranslation? =
+    fun getFirstNotNullOrNull(name: String?, nameKa: String?, nameRu: String?, nameEn: String?): StreetData? =
         sequenceOf(name, nameKa, nameRu, nameEn)
             .firstNotNullOfOrNull { n -> n?.let { streets[it] } }
 
-    fun getByNameOrNull(name: String): StreetTranslation? = streets[name]
+    fun getByNameOrNull(name: String): StreetData? = streets[name]
 
 }

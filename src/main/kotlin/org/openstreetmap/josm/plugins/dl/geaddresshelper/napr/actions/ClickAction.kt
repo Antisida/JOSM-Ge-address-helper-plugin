@@ -11,7 +11,7 @@ import org.openstreetmap.josm.gui.MapFrame
 import org.openstreetmap.josm.gui.Notification
 import org.openstreetmap.josm.gui.util.KeyPressReleaseListener
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.dictionary.StreetDictionary
-import org.openstreetmap.josm.plugins.dl.geaddresshelper.dictionary.StreetTranslation
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.dictionary.StreetData
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.OsmPrimitiveHelper
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.api.NaprClient
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.napr.api.RawNaprDto
@@ -112,7 +112,7 @@ class ClickAction :
                 if (distinctByName.size == 1) {
                     val streets = dataSet.selected.getStreets()
                     val extractedName = distinctByName[0].street.extractedName
-                    val found: StreetTranslation? = StreetDictionary.getByNameOrNull(extractedName)
+                    val found: StreetData? = StreetDictionary.getByNameOrNull(extractedName)
                     val tagsForApply = mutableMapOf<String, String>()
                     if (found != null) {
                         //если улица нашлась в словаре - ставим теги
