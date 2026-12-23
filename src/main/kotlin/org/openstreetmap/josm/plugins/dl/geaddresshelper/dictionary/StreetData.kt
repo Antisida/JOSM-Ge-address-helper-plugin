@@ -4,5 +4,5 @@ data class StreetData(
     val nameKa: String,
     val nameEn: String,
     val nameRu: String,
-    val wikidata: String?,
+    val etymologyWikidata: String?,
 )

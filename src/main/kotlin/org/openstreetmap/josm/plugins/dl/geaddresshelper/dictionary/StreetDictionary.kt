@@ -24,7 +24,7 @@ object StreetDictionary {
                             nameKa = tokens[0].trim(),
                             nameEn = tokens[1].trim(),
                             nameRu = tokens[2].trim(),
-                            wikidata = tokens[3].trim(),
+                            etymologyWikidata = tokens[3].trim(),
                         )
                     }
                     .toSet()

@@ -14,6 +14,7 @@ import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_KA_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_RU_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_TAG
 import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.CommandHelper
+import org.openstreetmap.josm.plugins.dl.geaddresshelper.tools.NAME_ETYMOLOGY_WIKIDATA_TAG
 import org.openstreetmap.josm.tools.I18n
 import org.openstreetmap.josm.tools.Shortcut
 import java.awt.Toolkit
@@ -67,18 +68,25 @@ class DictionaryAction :
             val nameKa: String? = street.get(NAME_KA_TAG)
             val nameEn: String? = street.get(NAME_EN_TAG)
             val nameRu: String? = street.get(NAME_RU_TAG)
+            val wikiEtymology: String? = street.get(NAME_ETYMOLOGY_WIKIDATA_TAG)
 
             val tags = mutableMapOf<String, String>()
             val found = StreetDictionary.getFirstNotNullOrNull(name, nameKa, nameRu, nameEn)
             if (found != null) {
-                tags.put(NAME_TAG, found.nameKa)
-                tags.put(NAME_KA_TAG, found.nameKa)
-                tags.put(NAME_EN_TAG, found.nameEn)
-                tags.put(NAME_RU_TAG, found.nameRu)
+                if (name != found.nameKa) tags.put(NAME_TAG, found.nameKa)
+                if (nameKa != found.nameKa) tags.put(NAME_KA_TAG, found.nameKa)
+                if (nameEn != found.nameEn) tags.put(NAME_EN_TAG, found.nameEn)
+                if (nameRu != found.nameRu) tags.put(NAME_RU_TAG, found.nameRu)
+                if (found.etymologyWikidata != null && wikiEtymology != found.etymologyWikidata) tags.put(
+                    NAME_ETYMOLOGY_WIKIDATA_TAG,
+                    found.etymologyWikidata
+                )
                 changed.add(street)
             }
-            val changeBuildingCommands = CommandHelper.toChangeCommands(tags, street)
-            commands.addAll(changeBuildingCommands)
+            if (tags.isNotEmpty()) {
+                val changeBuildingCommands = CommandHelper.toChangeCommands(tags, street)
+                commands.addAll(changeBuildingCommands)
+            }
         }
         if (commands.isNotEmpty()) {
             val command: Command = SequenceCommand(I18n.tr("Added by GeorgiaAddressHelper"), commands)

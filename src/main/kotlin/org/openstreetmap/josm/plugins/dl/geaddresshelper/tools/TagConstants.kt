@@ -17,6 +17,7 @@ package org.openstreetmap.josm.plugins.dl.geaddresshelper.tools
     const val NAME_KA_TAG = "name:ka"
     const val NAME_EN_TAG = "name:en"
     const val NAME_RU_TAG = "name:ru"
+    const val NAME_ETYMOLOGY_WIKIDATA_TAG = "name:etymology:wikidata"
 
 
     val STREET_STATUS_ABBR_SET =
