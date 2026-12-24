@@ -68,7 +68,7 @@ class DictionaryAction :
             val nameKa: String? = street.get(NAME_KA_TAG)
             val nameEn: String? = street.get(NAME_EN_TAG)
             val nameRu: String? = street.get(NAME_RU_TAG)
-            val wikiEtymology: String? = street.get(NAME_ETYMOLOGY_WIKIDATA_TAG)
+            val etymologyWikidata: String? = street.get(NAME_ETYMOLOGY_WIKIDATA_TAG)
 
             val tags = mutableMapOf<String, String>()
             val found = StreetDictionary.getFirstNotNullOrNull(name, nameKa, nameRu, nameEn)
@@ -77,15 +77,15 @@ class DictionaryAction :
                 if (nameKa != found.nameKa) tags.put(NAME_KA_TAG, found.nameKa)
                 if (nameEn != found.nameEn) tags.put(NAME_EN_TAG, found.nameEn)
                 if (nameRu != found.nameRu) tags.put(NAME_RU_TAG, found.nameRu)
-                if (found.etymologyWikidata != null && wikiEtymology != found.etymologyWikidata) tags.put(
+                if (!found.etymologyWikidata.isNullOrEmpty() && etymologyWikidata != found.etymologyWikidata) tags.put(
                     NAME_ETYMOLOGY_WIKIDATA_TAG,
                     found.etymologyWikidata
                 )
-                changed.add(street)
             }
             if (tags.isNotEmpty()) {
                 val changeBuildingCommands = CommandHelper.toChangeCommands(tags, street)
                 commands.addAll(changeBuildingCommands)
+                changed.add(street)
             }
         }
         if (commands.isNotEmpty()) {

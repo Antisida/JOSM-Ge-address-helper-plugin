@@ -1,0 +1,3 @@
+^(?!.*(?:улица|переулок|тупик|овраг|съезд|аллея|мост|проспект|шоссе|площадь|склон|набережная|проезд|туннель|кольцо|эстакада|подъём|спуск)).*$
+^(?!.*(?:ქუჩა|ჩიხი|შესახვევი|გასასვლელი|გზატკეცილი|ხიდი|ხეივანი|გამზირი|მოედანი|აღმართი|სანაპირო|რკალი|ხევი)).*$
+^(?!.*(?:Street|Dead End|Lane|Overpass|Bridge|Ascent|Avenue|Square|Alley|Exit|Highway|Gorge|Descent|Ravine|Downhill|Rise|Embankment|Tunnel|Encirclement|Overpass)).*$
