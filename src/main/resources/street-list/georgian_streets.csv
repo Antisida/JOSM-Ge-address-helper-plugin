@@ -1,6 +1,14 @@
 1 მაისის I ჩიხი,1st of May 1st Dead End,1-й тупик 1 Мая,
 1 მაისის ქუჩა,1st of May Street,улица 1 Мая,
 1-ლი ქუჩა,1st Street,1-я улица,
+1-ლი ქუჩის IX ჩიხი,1st Street's 9th Dead End,9-й тупик 1-й улицы,
+1-ლი ქუჩის X ჩიხი,1st Street's 10th Dead End,10-й тупик 1-й улицы,
+1-ლი ქუჩის XI ჩიხი,1st Street's 11th Dead End,11-й тупик 1-й улицы,
+1-ლი ქუჩის XII ჩიხი,1st Street's 12th Dead End,12-й тупик 1-й улицы,
+1-ლი ქუჩის XIII ჩიხი,1st Street's 13th Dead End,13-й тупик 1-й улицы,
+1-ლი ქუჩის XIV ჩიხი,1st Street's 14th Dead End,14-й тупик 1-й улицы,
+1-ლი ქუჩის XV ჩიხი,1st Street's 15th Dead End,15-й тупик 1-й улицы,
+1-ლი ქუჩის XVI ჩიხი,1st Street's 16th Dead End,16-й тупик 1-й улицы,
 1-ლი ქუჩის I შესახვევი,1st Street's 1st Lane,1-й переулок 1-й улицы,
 1-ლი ქუჩის I ჩიხი,1st Street's 1st Dead End,1-й тупик 1-й улицы,
 1-ლი ქუჩის II შესახვევი,1st Street's 2nd Lane,2-й переулок 1-й улицы,
@@ -409,7 +417,7 @@
 9 ძმა ხერხეულიძის I ჩიხი,9 Dzma Kherkheulidze 1st Dead End,1-й тупик 9 Дзма Херхеулидзе,
 9 ძმა ხერხეულიძის ქუჩა,9 Dzma Kherkheulidze Street,улица 9 Дзма Херхеулидзе,
 XII შესახვევი,12th Lane,12-й переулок,
-აბაიაძის ქუჩა,Abaiadze Street,улица Абаиадзе,
+აბაიაძის ქუჩა,Abaiadze Street,улица Абаядзе,
 აბაის ქუჩა,Abai Street,улица Абая,
 აბანოს I შესახვევი,Abano 1st Lane,1-й переулок Абано,
 აბანოს I ჩიხი,Abano 1st Dead End,1-й тупик Абано,
@@ -530,7 +538,7 @@ XII შესახვევი,12th Lane,12-й переулок,
 აკაკი წერეთლის I შესახვევი,Akaki Tsereteli 1st Lane,1-й переулок Акакия Церетели,Q379612
 აკაკი წერეთლის I ჩიხი,Akaki Tsereteli 1st Dead End,1-й тупик Акакия Церетели,Q379612
 აკაკი წერეთლის II შესახვევი,Akaki Tsereteli 2nd Lane,2-й переулок Акакия Церетели,Q379612
-აკაკი წერეთლის II ჩიხი,Akaki Tsereteli 2nd Dead End,2-й тупик Акаки Церетели,Q379612
+აკაკი წერეთლის II ჩიხი,Akaki Tsereteli 2nd Dead End,2-й тупик Акакия Церетели,Q379612
 აკაკი წერეთლის III შესახვევი,Akaki Tsereteli 3rd Lane,3-й переулок Акакия Церетели,Q379612
 აკაკი წერეთლის III ჩიხი,Akaki Tsereteli 3rd Dead End,3-й тупик Акакия Церетели,Q379612
 აკაკი წერეთლის IV ჩიხი,Akaki Tsereteli 4th Dead End,4-й тупик Акакия Церетели,Q379612
@@ -539,12 +547,22 @@ XII შესახვევი,12th Lane,12-й переулок,
 აკაკი წერეთლის ქუჩა,Akaki Tsereteli Street,улица Акакия Церетели,Q379612
 აკაკი წერეთლის შესახვევი,Akaki Tsereteli Lane,переулок Акакия Церетели,Q379612
 აკაკი წერეთლის ჩიხი,Akaki Tsereteli Dead End,тупик Акакия Церетели,Q379612
+აკაკი წერეთელი I შესახვევი,Akaki Tsereteli 1st Lane,1-й переулок Акакия Церетели,Q379612
+აკაკი წერეთლის IV შესახვევი,Akaki Tsereteli 4th Lane,4-й переулок Акакия Церетели,Q379612
+აკაკი წერეთლის V ჩიხი,Akaki Tsereteli 5th Dead End,5-й тупик Акакия Церетели,Q379612
+აკაკი წერეთლის VI ჩიხი,Akaki Tsereteli 6th Dead End,6-й тупик Акакия Церетели,Q379612
+აკაკი წერეთლის VIII ჩიხი,Akaki Tsereteli 8th Dead End,8-й тупик Акакия Церетели,Q379612
+აკაკი წერეთლის X ჩიხი,Akaki Tsereteli 10th Dead End,10-й тупик Акакия Церетели,Q379612
 აკაკი ჭანტურიას ქუჩა,Akaki Chanturia Street,улица Акакия Чантурии,
 აკაკი ხორავას I შესახვევი,Akaki Khorava 1st Lane,1-й переулок Акакия Хоравы,Q2024875
 აკაკი ხორავას I ჩიხი,Akaki Khorava 1st Dead End,1-й тупик Акакия Хоравы,Q2024875
 აკაკი ხორავას ქუჩა,Akaki Khorava Street,улица Акакия Хоравы,Q2024875
 აკაკი ხორავას ჩიხი,Akaki Khorava Dead End,тупик Акакия Хоравы,Q2024875
 აკაკი ხორავის ქუჩა,Akaki Khorava Street,улица Акакия Хоравы,Q2024875
+აკაკი ხორავას II ჩიხი,Akaki Khorava 2nd Dead End,2-й тупик Акакия Хоравы,Q2024875
+აკაკი ხორავას III ჩიხი,Akaki Khorava 3rd Dead End,3-й тупик Акакия Хоравы,Q2024875
+აკაკი ხორავას V ჩიხი,Akaki Khorava 5th Dead End,5-й тупик Акакия Хоравы,Q2024875
+აკაკი ხოშტარიას ქუჩა,Akaki Khoshtaria Street,улица Акакия Хоштарии,
 აკაკის ქუჩა,Akaki Street,улица Акаки,
 აკაციის ქუჩა,Akatsii Street,улица Акации,
 ალადასტურის ქუჩა,Aladasturi Street,улица Аладастури,
@@ -658,6 +676,18 @@ XII შესახვევი,12th Lane,12-й переулок,
 ალექსანდრე სულხანიშვილის ქუჩა,Alexandre Sulkhanishvili Street,улица Александра Сулханишвили,
 ალექსანდრე სუმბათაშვილი-იუჟინის ქუჩა,Alexander Sumbatashvili-Yuzhin Street,улица Александра Сумбаташвили-Южина,Q2011866
 ალექსანდრე ფურცელაძის ქუჩა,Aleksandre Purtseladze Street,улица Александра Пурцеладзе,
+ახალგაზრდობის I შესახვევი,Akhalgazrdoba 1st Lane,1-й переулок Ахалгазрдоба,
+ახალგაზრდობის III შესახვევი,Akhalgazrdoba 3rd Lane,3-й переулок Ахалгазрдоба,
+ახალგაზრდობის IX შესახვევი,Akhalgazrdoba 9th Lane,9-й переулок Ахалгазрдоба,
+ახალგაზრდობის V შესახვევი,Akhalgazrdoba 5th Lane,5-й переулок Ахалгазрдоба,
+ახალგაზრდობის VI შესახვევი,Akhalgazrdoba 6th Lane,6-й переулок Ахалгазрдоба,
+ახალგაზრდობის VII შესახვევი,Akhalgazrdoba 7th Lane,7-й переулок Ахалгазрдоба,
+ახალგაზრდობის VIII შესახვევი,Akhalgazrdoba 8th Lane,8-й переулок Ахалгазрдоба,
+ახალგაზრდობის XI შესახვევი,Akhalgazrdoba 11th Lane,11-й переулок Ахалгазрдоба,
+ბეგლარ ახოსპირელის I ჩიხი,Beglar Akhospireli 1st Dead End,1-ый тупик Беглара Ахоспирели,Q55280799
+ბეგლარ ახოსპირელის II ჩიხი,Beglar Akhospireli 2nd Dead End,2-ой тупик Беглара Ахоспирели,Q55280799
+ბეგლარ ახოსპირელის III ჩიხი,Beglar Akhospireli 3rd Dead End,3-ий тупик Беглара Ахоспирели,Q55280799
+ბეგლარ ახოსპირელის ქუჩა,Beglar Akhospireli Street,улица Беглара Ахоспирели,Q55280799
 ალექსანდრე ქართველიშვილის ქუჩა,Aleksandre Kartvelishvili Street,улица Александре Картвелишвили,
 ალექსანდრე ქაროსანიძის ქუჩა,Aleksandre Karosanidze Street,улица Александре Каросанидзе,
 ალექსანდრე ქუთათელაძის ქუჩა,Aleksandre Kutateladze Street,улица Александра Кутателадзе,Q12116127
@@ -1073,14 +1103,30 @@ XII შესახვევი,12th Lane,12-й переулок,
 ბერტა ფონ ზუტნერის ქუჩა,Bertha Von Zutner Street,улица Берта Фон Зутнер,
 ბერტა ფონ ზუტნერის ჩიხი,Berta Fon Zutneri Dead End,тупик Берты Фон Зутнери,
 ბესარიონ ბელინსკის ქუჩა,Vissarion Belinsky Street,улица Виссариона Белинского,Q192885
+ბესარიონ ბელინსკის I შესახვევი,Vissarion Belinsky 1st Lane,1-й переулок Виссариона Белинского,Q192885
+ბესარიონ ბელინსკის II შესახვევი,Vissarion Belinsky 2nd Lane,2-й переулок Виссариона Белинского,Q192885
+ბესარიონ ბელინსკის III შესახვევი,Vissarion Belinsky 3rd Lane,3-й переулок Виссариона Белинского,Q192885
+ბესარიონ ბელინსკის IV შესახვევი,Vissarion Belinsky 4th Lane,4-й переулок Виссариона Белинского,Q192885
+ბესარიონ ბელინსკის VI შესახვევი,Vissarion Belinsky 6th Lane,6-й переулок Виссариона Белинского,Q192885
+ბესარიონ ბელინსკის VIII შესახვევი,Vissarion Belinsky 8th Lane,8-й переулок Виссариона Белинского,Q192885
+ბესარიონ ბელინსკის X შესახვევი,Vissarion Belinsky 10th Lane,10-й переулок Виссариона Белинского,Q192885
 ბესარიონ გოგოლიშვილის ქუჩა,Besarion Gogolishvili Street,улица Бесариона Гоголишвили,
 ბესარიონ კემულარიას ქუჩა,Besarion Kemularia Street,улица Бесариона Кемуларии,
 ბესარიონ ლომინაძის ქუჩა,Besarion Lominadze Street,улица Бесариона Ломинадзе,
 ბესარიონ ნიჟარაძის ქუჩა,Besarion Nizharadze Street,улица Бесариона Нижарадзе,
 ბესარიონ ჟღენტის ქუჩა,Besarion Zhghenti Street,улица Виссариона Жгенти,Q18164321
 ბესარიონ ჟღენტის ჩიხი,Besarion Zhghenti Dead End,тупик Виссариона Жгенти,Q18164321
+ბორის გაპონოვის II შესახვევი,Boris Gaponov 2nd Lane,2-й переулок Бориса Гапонова,Q3925108
+ბორის გაპონოვის IV შესახვევი,Boris Gaponov 4th Lane,4-й переулок Бориса Гапонова,Q3925108
+ბორის გაპონოვის ქუჩა,Boris Gaponov Street,улица Бориса Гапонова,Q3925108
 ბესარიონ ქებურიას I ჩიხი,Besarion Keburia 1st Dead End,1-й тупик Бесариона Кебурии,
 ბესარიონ ქებურიას ქუჩა,Besarion Keburia Street,улица Бесариона Кебурии,
+ბორის კახიანის ქუჩა,Boris Kakhiani Street,улица Бориса Кахиани,
+ბორის ლომსაძის ქუჩა,Boris Lomsadze Street,улица Бориса Ломсадзе,
+ბორის პაიჭაძეს ქუჩა,Boris Paichadze Street,улица Бориса Пайчадзе,
+ბორის ძნელაძის II შესახვევი,Boris Dzneladze 2nd Lane,2-й переулок Бориса Дзнеладзе,
+ბორის ძნელაძის II ჩიხი,Boris Dzneladze 2nd Dead End,2-й тупик Бориса Дзнеладзе,
+ბორის ძნელაძის IV ჩიხი,Boris Dzneladze 4th Dead End,4-й тупик Бориса Дзнеладзе,
 ბესარიონ ჭიჭინაძის I ჩიხი,Besarion Chichinadze 1st Dead End,1-й тупик Бесариона Чичинадзе,
 ბესარიონ ჭიჭინაძის II ჩიხი,Besarion Chichinadze 2nd Dead End,2-й тупик Бесариона Чичинадзе,
 ბესარიონ ჭიჭინაძის III ჩიხი,Besarion Chichinadze 3rd Dead End,3-й тупик Бесариона Чичинадзе,
@@ -1093,6 +1139,15 @@ XII შესახვევი,12th Lane,12-й переулок,
 ბესარიონ ჯანაშიას III შესახვევი,Besarion Janashia 3rd Lane,3-й переулок Бесариона Джанашии,
 ბესარიონ ჯანაშიას ქუჩა,Besarion Janashia Street,улица Бесариона Джанашии,
 ბესარიონ ჯანაშიას ჩიხი,Besarion Janashia Dead End,тупик Бесариона Джанашии,
+ბრატისლავა-რაჭის I ჩიხი,Bratislava-Racha 1st Dead End,1-й тупик Братислава-Рача,
+ბრატისლავა-რაჭის II ჩიხი,Bratislava-Racha 2nd Dead End,2-й тупик Братислава-Рача,
+ბრატისლავა-რაჭის III ჩიხი,Bratislava-Racha 3rd Dead End,3-й тупик Братислава-Рача,
+ბრატისლავა-რაჭის IV ჩიხი,Bratislava-Racha 4th Dead End,4-й тупик Братислава-Рача,
+ბრატისლავა-რაჭის V ჩიხი,Bratislava-Racha 5th Dead End,5-й тупик Братислава-Рача,
+ბრატისლავა-რაჭის VI ჩიხი,Bratislava-Racha 6th Dead End,6-й тупик Братислава-Рача,
+ბრატისლავა-რაჭის VII ჩიხი,Bratislava-Racha 7th Dead End,7-й тупик Братислава-Рача,
+ბრატისლავა-რაჭის VIII ჩიხი,Bratislava-Racha 8th Dead End,8-й тупик Братислава-Рача,
+ბრატისლავა-რაჭის ქუჩა,Bratislava-Racha Street,улица Братислава-Рача,
 ბესარიონ ჯუღაშვილის ქუჩა,Besarion Jughashvili Street,улица Виссариона Джугашвили,
 ბესიკ ბელთაძის ქუჩა,Besik Beltadze Street,улица Бесика Белтадзе,
 ბესიკ ბურკიაშვილის I ჩიხი,Besik Burkiashvili 1st Dead End,1-й тупик Бесика Буркиашвили,
@@ -1175,6 +1230,7 @@ XII შესახვევი,12th Lane,12-й переулок,
 ბორჯომის I შესახვევი,Borjomi 1st Lane,1-й переулок Боржоми,
 ბორჯომის I ჩიხი,Borjomi 1st Dead End,1-й тупик Боржоми,
 ბორჯომის II შესახვევი,Borjomi 2nd Lane,2-й переулок Боржоми,
+ბორჯომის შესახვევი,Borjomi Lane,переулок Боржоми,
 ბორჯომის ქუჩა,Borjomi Street,улица Боржоми,
 ბოსტან-ქალაქის ქუჩა,Bostan-Kalaki Street,улица Бостан-Калаки,
 ბოტანიკურის ქუჩა,Botanikuri Street,улица Ботаникури,Q894660
@@ -1183,6 +1239,7 @@ XII შესახვევი,12th Lane,12-й переулок,
 ბოჭორმის I ჩიხი,Bochormi 1st Dead End,1-й тупик Бочорми,
 ბოჭორმის ქუჩა,Bochorma Street,улица Бочорма,
 ბჟოლეთის ქუჩა,Bzholeti Street,улица Бжолети,
+ბუხაიძის ქუჩა,Bukhaidze street,улица Бухаидзе,
 ბრილების ქუჩა,Brilebi Street,улица Брилеби,
 ბროწეულას V შესახვევი,Brotseula 5th Lane,5-й переулок Броцеула,
 ბროწეულას VII შესახვევი,Brotseula 7th Lane,7-й переулок Броцеула,
@@ -1223,22 +1280,34 @@ XII შესახვევი,12th Lane,12-й переулок,
 გაინე ხაჩატურიანის ქუჩა,Gaine Khachaturiani Street,улица Гаине Хачатуриани,
 გაიოზ რექტორის ქუჩა,Gaioz Rektori Street,улица Гаиоз Ректори,
 გალავანის ქუჩა,Galavani Street,улица Галавани,
-გალაკტიონ ტაბიძის I შესახვევი,Galaktion Tabidze 1st Lane,1-й переулок Галактиона Табидзе,
-გალაკტიონ ტაბიძის I ჩიხი,Galaktion Tabidze 1st Dead End,1-й тупик Галактиона Табидзе,
-გალაკტიონ ტაბიძის II შესახვევი,Galaktion Tabidze 2nd Lane,2-й переулок Галактиона Табидзе,
-გალაკტიონ ტაბიძის II ჩიხი,Galaktion Tabidze 2nd Dead End,2-й тупик Галактиона Табидзе,
-გალაკტიონ ტაბიძის III შესახვევი,Galaktion Tabidze 3rd Lane,3-й переулок Галактиона Табидзе,
-გალაკტიონ ტაბიძის III ჩიხი,Galaktion Tabidze 3rd Dead End,3-й тупик Галактиона Табидзе,
+გალაკტიონ ტაბიძის I შესახვევი,Galaktion Tabidze 1st Lane,1-й переулок Галактиона Табидзе,Q144086
+გალაკტიონ ტაბიძის I ჩიხი,Galaktion Tabidze 1st Dead End,1-й тупик Галактиона Табидзе,Q144086
+გალაკტიონ ტაბიძის II შესახვევი,Galaktion Tabidze 2nd Lane,2-й переулок Галактиона Табидзе,Q144086
+გალაკტიონ ტაბიძის II ჩიხი,Galaktion Tabidze 2nd Dead End,2-й тупик Галактиона Табидзе,Q144086
+გალაკტიონ ტაბიძის III შესახვევი,Galaktion Tabidze 3rd Lane,3-й переулок Галактиона Табидзе,Q144086
+გალაკტიონ ტაბიძის III ჩიხი,Galaktion Tabidze 3rd Dead End,3-й тупик Галактиона Табидзе,Q144086
 გალაკტიონ ტაბიძის ქუჩა,Galaktion Tabidze Street,улица Галактиона Табидзе,Q144086
-გალაკტიონ ტაბიძის ჩიხი,Galaktion Tabidze Dead End,тупик Галактиона Табидзе,
+გალაკტიონ ტაბიძის ჩიხი,Galaktion Tabidze Dead End,тупик Галактиона Табидзе,Q144086
+გალაკტიონ ტაბიძის IV ჩიხი,Galaktion Tabidze 4th Dead End,4-й тупик Галактиона Табидзе,Q144086
+გალაკტიონ ტაბიძის V ჩიხი,Galaktion Tabidze 5th Dead End,5-й тупик Галактиона Табидзе,Q144086
+გალაქტიონ ტაბიძის შესახვევი,Galaktion Tabidze Lane,переулок Галактиона Табидзе,Q144086
 გალაკტიონ ტაბიძის ხიდი,Galaktion Tabidze Bridge,мост Галактиона Табидзе,Q144086
 გალაკტიონის ქუჩა,Galaktioni Street,улица Галактиони,
-გალაქტიონ ტაბიძის I შესახვევი,Galaktion Tabidze 1st Lane,1-й переулок Галактиона Табидзе,
-გალაქტიონ ტაბიძის I ჩიხი,Galaktion Tabidze 1st Dead End,1-й тупик Галактиона Табидзе,
-გალაქტიონ ტაბიძის II შესახვევი,Galaktion Tabidze 2nd Lane,2-й переулок Галактиона Табидзе,
-გალაქტიონ ტაბიძის II ჩიხი,Galaktion Tabidze 2nd Dead End,2-й тупик Галактиона Табидзе,
-გალაქტიონ ტაბიძის ქუჩა,Galaktion Tabidze Street,улица Галактиона Табидзе,
+გალაქტიონ ტაბიძის I შესახვევი,Galaktion Tabidze 1st Lane,1-й переулок Галактиона Табидзе,Q144086
+გალაქტიონ ტაბიძის I ჩიხი,Galaktion Tabidze 1st Dead End,1-й тупик Галактиона Табидзе,Q144086
+გალაქტიონ ტაბიძის II შესახვევი,Galaktion Tabidze 2nd Lane,2-й переулок Галактиона Табидзе,Q144086
+გალაქტიონ ტაბიძის II ჩიხი,Galaktion Tabidze 2nd Dead End,2-й тупик Галактиона Табидзе,Q144086
+გალაქტიონ ტაბიძის ქუჩა,Galaktion Tabidze Street,улица Галактиона Табидзе,Q144086
 გალის ქუჩა,Gali Street,улица Гали,
+გამარჯვების I გასასვლელი,Gamarjveba 1st Exit,1-й съезд Гамарджвеба,
+გამარჯვების I შესახვევი,Gamargveba 1st Lane,1-й переулок Гамарджвеба,
+გამარჯვების II გასასვლელი,Gamarjveba 2nd Exit,2-й съезд Гамарджвеба,
+გამარჯვების III შესახვევი,Gamarjveba 3rd Lane,3-й переулок Гамарджвеба,
+განათლების IV შესახვევი,Ganatleba 4th Lane,4-й переулок Ганатлеба,
+განათლების V შესახვევი,Ganatleba 5th Lane,5-й переулок Ганатлеба,
+განჯის I შესახვევი,Ganja 1st Lane,1-й переулок Ганджа,
+განჯის I ჩიხი,Ganja 1st Dead End,1-й тупик Ганджа,
+განჯის ქუჩა,Ganja Street,улица Ганджа,
 გამარჯვებას I ჩიხი,Gamarjveba 1st Dead End,1-й тупик Гамарджвеба,
 გამარჯვებას II ჩიხი,Gamarjveba 2nd Dead End,2-й тупик Гамарджвеба,
 გამარჯვებას ქუჩა,Gamarjveba Street,улица Гамарджвеба,
@@ -1261,6 +1330,15 @@ XII შესახვევი,12th Lane,12-й переулок,
 გეგუთის ქუჩა,Geguti Street,улица Гегути,
 გეზათის ქუჩა,Gezati Street,улица Гезати,
 გელა ბელქანიას ქუჩა,Gela Belkania Street,улица Гелы Белкании,
+გელათის I შესახვევი,Gelati 1st Lane,1-й переулок Гелати,
+გელათის II შესახვევი,Gelati 2nd Lane,2-й переулок Гелати,
+გელათის III შესახვევი,Gelati 3rd Lane,3-й переулок Гелати,
+გელათის III ჩიხი,Gelati 3rd Dead End,3-й тупик Гелати,
+გელათის IV ჩიხი,Gelati 4th Dead End,4-й тупик Гелати,
+გელათის V შესახვევი,Gelati 5th Lane,5-й переулок Гелати,
+გელათის VI შესახვევი,Gelati 6th Lane,6-й переулок Гелати,
+გელათის VI ჩიხი,Gelati 6th Dead End,6-й тупик Гелати,
+გელათის VIII შესახვევი,Gelati 8th Lane,8-й переулок Гелати,
 გელა გოგიშვილის I შესახვევი,Gela Gogishvili 1st Lane,1-й переулок Гелы Гогишвили,
 გელა გოგიშვილის I ჩიხი,Gela Gogishvili 1st Dead End,1-й тупик Гелы Гогишвили,
 გელა გოგიშვილის ქუჩა,Gela Gogishvili Street,улица Гелы Гогишвили,
@@ -1273,6 +1351,10 @@ XII შესახვევი,12th Lane,12-й переулок,
 გელა ღურწკაიას შესახვევი,Gela Ghurtskaia Lane,переулок Гела Гурцкаи,
 გელა ჭედიას ქუჩა,Gela Chedia Street,улица Гелы Чедии,
 გელა ჯიქიას ქუჩა,Gela Jikia Street,улица Гелы Джикии,
+გელოვანის ქუჩა,Gelovani Street,улица Геловани,
+გენერაშვილის ქუჩა,Generashvili Street,улица Генерашвили,
+გენიჩესკის ქუჩა,Henichesk Street,Геническая улица,
+გენო ჩხაიძის II შესახვევი,Geno Chkhaidze II Lane,2-й переулок Гено Чхаидзе,
 გელაზის I შესახვევი,Gelazi 1st Lane,1-й переулок Гелази,
 გელაზის I ჩიხი,Gelazi 1st Dead End,1-й тупик Гелази,
 გელაზის II შესახვევი,Gelazi 2nd Lane,2-й переулок Гелази,
@@ -1393,11 +1475,17 @@ XII შესახვევი,12th Lane,12-й переулок,
 გიორგი ბრწყინვალეს I ჩიხი,Giorgi Brtsqinvale 1st Dead End,1-й тупик Георгия Брцкинвале,Q714844
 გიორგი ბრწყინვალეს II შესახვევი,Giorgi Brtsqinvale 2nd Lane,2-й переулок Георгия Брцкинвале,Q714844
 გიორგი ბრწყინვალეს ქუჩა,Giorgi Brtsqinvale Street,улица Георгия Брцкинвале,Q714844
-გიორგი ბრწყინვალეს I შესახვევი,Giorgi Btsqinvale 1st Lane,1-й переулок Георгия Брцкинвле,Q714844
+გიორგი ბრწყინვალეს III შესახვევი,Giorgi Brtskinvale 3rd Lane,3-ий переулок Георгия Брцкинвале,Q714844
+გიორგი ბრწყინვალეს VIII შესახვევი,Giorgi Brtskinvale 8th Lane,8-й переулок Георгия Брцкинвале,Q714844
 გიორგი გაგილაძის I გასასვლელი,Giorgi Gagiladze 1st Exit,1-й съезд Георгия Гагиладзе,
 გიორგი გაგილაძის I ჩიხი,Giorgi Gagiladze 1st Dead End,1-й тупик Георгия Гагиладзе,
+წინანდლის ქუჩა,Tsinandali Street,улица Цинандали,Q118953
 გიორგი გაგილაძის ქუჩა,Giorgi Gagiladze Street,улица Георгия Гагиладзе,
+გიორგი მაზნიაშვილის ქუჩა,Giorgi Mazniashivili Street,улица Георгия Мазниашвили,Q24736
+გიორგი ნაფეტვარიძის I შესახვევი,Giorgi Napetvaridze 1st Lane,1-й переулок Гиорги Напетваридзе,
+გიორგი ნაფეტვარიძის II შესახვევი,Giorgi Napetvaridze 2nd Lane,2-й переулок Гиорги Напетваридзе,
 გიორგი გეგეჩკორის ქუჩა,Giorgi Gegechkori Street,улица Георгия Гегечкори,
+ჩეხოვის ქუჩა,Chekhov Street,улица Чехова,
 გიორგი გედევანიშვილის ქუჩა,Giorgi Gedevanishvili Street,улица Георгия Гедеванишвили,
 გიორგი გედევანიშვილის ჩიხი,Giorgi Gedevanishvili Dead End,тупик Георгия Гедеванишвили,
 გიორგი გეხტმანის I გასასვლელი,Giorgi Gekhtmani 1st Exit,1-й съезд Георгия Гехтмани,
@@ -5639,20 +5727,20 @@ XII შესახვევი,12th Lane,12-й переулок,
 უსუფ ფაღავას ქუჩა,Iusup Paghava Street,улица Юсупа Пагавы,
 უფლისციხეს ქუჩა,Uplistsikhe Street,улица Уплисцихе,
 უშანგი ბირკაძის ქუჩა,Ushangi Birkadze Street,улица Ушанги Биркадзе,
-უშანგი სოპრომაძის ქუჩა,Ushangi Sopromadze Street,улица Ушанги Сопромадзе,
-უშანგი სოფრომაძის I შესახვევი,Ushangi Sopromadze 1st Lane,1-й переулок Ушанги Сопромадзе,
-უშანგი სოფრომაძის II შესახვევი,Ushangi Sopromadze 2nd Lane,2-й переулок Ушанги Сопромадзе,
+უშანგი სოპრომაძის ქუჩა,Ushangi Sopromadze Street,улица Ушанги Сопромадзе,Q134294184
+უშანგი სოფრომაძის I შესახვევი,Ushangi Sopromadze 1st Lane,1-й переулок Ушанги Сопромадзе,Q134294184
+უშანგი სოფრომაძის II შესახვევი,Ushangi Sopromadze 2nd Lane,2-й переулок Ушанги Сопромадзе,Q134294184
 უშანგი ჩხეიძის ქუჩა,Ushangi Chkheidze Street,улица Ушанги Чхеидзе,Q4518450
-უშბას I ჩიხი,Ushba 1st Dead End,1-й тупик Ушба,
-უშბას ქუჩა,Ushba Street,улица Ушба,
+უშბას I ჩიხი,Ushba 1st Dead End,1-й тупик Ушбы,
+უშბას ქუჩა,Ushba Street,улица Ушбы,
 უჩა ჯაფარიძის ქუჩა,Ucha Jafaridze Street,улица Уча Джафаридзе,Q4159927
 უცნობ გმირთა ქუჩა,Utsnob Gmirta Street,улица Уцноб Гмирта,
 უძოს I ჩიხი,Udzo 1st Dead End,1-й тупик Удзо,
 უძოს II ჩიხი,Udzo 2nd Dead End,2-й тупик Удзо,
 უძოს ქუჩა,Udzo Street,улица Удзо,
-უწერას I შესახვევი,Utsera 1st Lane,1-й переулок Уцера,
-უწერას II შესახვევი,Utsera 2nd Lane,2-й переулок Уцера,
-უწერას ქუჩა,Utsera Street,улица Уцера,
+უწერას I შესახვევი,Utsera 1st Lane,1-й переулок Уцеры,Q16376707
+უწერას II შესახვევი,Utsera 2nd Lane,2-й переулок Уцеры,Q16376707
+უწერას ქუჩა,Utsera Street,улица Уцеры,Q16376707
 უჯარმას I შესახვევი,Ujarma 1st Lane,1-й переулок Уджарма,
 უჯარმას II შესახვევი,Ujarma 2nd Lane,2-й переулок Уджарма,
 უჯარმას ქუჩა,Ujarma Street,улица Уджарма,

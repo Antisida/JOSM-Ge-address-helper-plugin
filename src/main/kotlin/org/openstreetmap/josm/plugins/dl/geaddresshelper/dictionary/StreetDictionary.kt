@@ -17,7 +17,7 @@ object StreetDictionary {
         val dict: MutableMap<String, StreetData> = HashMap()
         BufferedReader(InputStreamReader(inputStream, Charsets.UTF_8))
             .useLines { lines ->
-                lines.drop(1) // заголовок
+                lines//.drop(1) // заголовок
                     .map { line ->
                         val tokens = line.split(",")
                         StreetData(
